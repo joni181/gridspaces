@@ -99,11 +99,7 @@ private struct WorkspaceTile: View {
                 }
             }
             Spacer()
-            if tile.workspace.distinctApplications.isEmpty {
-                Text("Empty")
-                    .font(.callout)
-                    .foregroundStyle(.tertiary)
-            } else {
+            if !tile.workspace.distinctApplications.isEmpty {
                 HStack(spacing: -5) {
                     ForEach(tile.workspace.distinctApplications.prefix(6), id: \.self) { app in
                         Image(nsImage: iconResolver.icon(for: app))
